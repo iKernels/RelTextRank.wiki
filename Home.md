@@ -10,7 +10,7 @@ To launch the pipeline you need to run one of the System Java classes described 
 
 #High-level pipeline description#
 The overall schema of the pipeline is presented below
-![Pipeline schema](https://github.com/iKernels/RelationalTextRanking/blob/acl2017demo/schema.jpg?raw=true)
+![Pipeline schema](https://github.com/iKernels/RelTextRank/blob/master/schema.jpg?raw=true)
 
 A basic unit of input to ***RelTextRank*** is a text *Text<sub>i</sub>*, and a list of **n** texts, **Text<sub>i1</sub>,...,Text<sub>in</sub>**, that should be classified or reranked as relevant or not for **Text<sub>i</sub>**. For example, in the question answering setting **Text<sub>i</sub>** would be a question and **Text<sub>ij</sub>**, **j=1,...,n** would be a list of **n** candidate answer passages.
 The output of the system is a file in the [SVMLight-TK](http://disi.unitn.it/moschitti/Tree-Kernel.htm) format containing the relational structures and feature vectors generated from the **<Text<sub>i</sub>, (Text<sub>i1</sub>,...,Text<sub>in</sub>)>** tuples.
