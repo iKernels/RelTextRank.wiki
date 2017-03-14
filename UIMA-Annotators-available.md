@@ -4,7 +4,7 @@ Currently, we use a custom type system defined for our pipeline (see ```desc/Pip
 
 Additionally, we provide two annotators specifically for question answering.
 
-##Question classifier##
+## Question classifier
 Currently the system employs question classifiers trained using SVMLight-TK implementation of the SST-bow kernel (see [Learning Adaptable Patterns for Passage Reranking](https://pdfs.semanticscholar.org/ab6a/6f4f7dff3c24b498b43a55213ed27458cf21.pdf) for details) on the [UIUC question classification dataset](http://cogcomp.cs.illinois.edu/Data/QA/QC/).
 
 We provide two sets of question classifiers:
@@ -13,6 +13,6 @@ We provide two sets of question classifiers:
 
 * ***Coarse-grained question classifiers***. It assigns the following question classes, but NUMber is split into QUANTITY, PERCENT, DATE, DURATION. Its accuracy on the UIUC test data is **85.60%**.
 
-##Question focus annotator##
+## Question focus annotator
 Predicts one word to be question focus.
 
