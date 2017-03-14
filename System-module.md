@@ -9,18 +9,18 @@ Every system must be run as follows:
 java -Xmx2G -Xss512m  it.unitn.nlpir.system.core.<system-class> <general-parameters> <system-specific-parameters>
 ```
 
-<li> ```<system-class>``` is the name of the system modules. See the list of the system modules and their purpose [here](#system-descriptions) and the examples of their outputs [here](#output-format).
-<li> ```<general-parameters>``` are the input parameters common for all the systems, e.g. path to the input data. You may look them up [here](#parameters-common-to-all-systems).
-<li> ```<system-specific-parameters>``` are the parameters particular for a specific system. For example, when you are running an experiment in cross-validation, you should specify the number of folds you wish to generate. You can see the parameters specific for each system [here](#description-of-systems-and-system-specific-parameters).
+* ```<system-class>``` is the name of the system modules. See the list of the system modules and their purpose [here](#system-descriptions) and the examples of their outputs [here](#output-format).
+* ```<general-parameters>``` are the input parameters common for all the systems, e.g. path to the input data. You may look them up [here](#parameters-common-to-all-systems).
+* ```<system-specific-parameters>``` are the parameters particular for a specific system. For example, when you are running an experiment in cross-validation, you should specify the number of folds you wish to generate. You can see the parameters specific for each system [here](#description-of-systems-and-system-specific-parameters).
 
 
 ##System descriptions##
 
-<li> **ClassTextPairConversion.** Generates the SVMLightTK train/test file to be used with the classification kernel
-<li> **ClassCVTextPairConversion.**  The class converts the input files with the raw texts of the text pairs, e.g questions and answers, and generates the cross-validation folds with the input training/test files to be used with the classification kernel
-<li> **CVRERTextPairConversion.**The class converts the input files with the raw texts of the text pairs, e.g questions and answers, and generates the cross-validation folds with the input training/test files to be used with the reranking kernel
-<li> **RERTextPairConversion.** Generates the SVMLightTK train/test file to be used with the classification kernel
-<li> **TextPairPrediction.** Runs prediction on the input file using a pretrained model, writes the predictions into an external file.
+* **ClassTextPairConversion.** Generates the SVMLightTK train/test file to be used with the classification kernel
+* **ClassCVTextPairConversion.**  The class converts the input files with the raw texts of the text pairs, e.g questions and answers, and generates the cross-validation folds with the input training/test files to be used with the classification kernel
+* **CVRERTextPairConversion.**The class converts the input files with the raw texts of the text pairs, e.g questions and answers, and generates the cross-validation folds with the input training/test files to be used with the reranking kernel
+* **RERTextPairConversion.** Generates the SVMLightTK train/test file to be used with the classification kernel
+* **TextPairPrediction.** Runs prediction on the input file using a pretrained model, writes the predictions into an external file.
 
 
 ##Parameters common to all systems##
