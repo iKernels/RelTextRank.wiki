@@ -52,7 +52,7 @@ Currently we provide two predefined configuration files, which determine what ki
 <ol>
 <li> questionID; 
 <li> answerID; 
-<li> feature vector in SVMLight-TK format (<i><feature>:<value><blank><feature>:<value><blank>...<blank><feature>:<value></i>)</ol></td></tr>
+<li> feature vector in SVMLight-TK format (<code>feature:value feature:value ... feature:value</code> )</ol></td></tr>
 <tr><td>-verboseResultset (OPTIONAL)</td><td><i>[flag]</i> Write relevancy file in the verbose format specified by the TREC submission guidelines</td></tr>
 <tr><td>-doNotSerializeNewAnnotations </td><td><i>[flag]</i>] Do not update the annotations in the persisted files. It is false by default. This flag is needed when you a reading already persisted CASes and running some additional annotations, but do not want to persist the new annotations. False by default.</td></tr>
 <tr><td>-allowOverwriting (OPTIONAL)</td><td><i>[flag]</i> Overwrite annotations in the dynamic CASes in RAM when the pipeline is running without serializing the new annotation. False by default. This is needed for example, when you are experimenting with a new annotation engine (e.g. question classifier), and want to override the annotations that you have read from the persisted CAS files. False by default.</td></tr>
