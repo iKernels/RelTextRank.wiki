@@ -4,11 +4,11 @@ For example, the proposed pipeline can represent an input question and answer se
 
 The pipeline is based on the [[Apache UIMA technology|https://uima.apache.org/]], which allows for the creation of highly modular applications and analysis of a large volume of unstructured information.
 
-#Quick start#
+# Quick start
 To launch the pipeline you need to run one of the System Java classes described in [[System|System-module]]. 
 
 
-#High-level pipeline description#
+# High-level pipeline description
 The overall schema of the pipeline is presented below
 ![Pipeline schema](https://github.com/iKernels/RelTextRank/blob/master/schema.jpg?raw=true)
 
@@ -21,13 +21,13 @@ When launched, the **RelTextRank** [[System|System-module]] module first initial
 
 At runtime, when presented with a **< Text<sub>i</sub>, (Text<sub>i1</sub>,...,Text<sub>in</sub>) >** tuple, ***RelTextRank*** generates **(Text<sub>i</sub>,Text<sub>ij</sub>)** pairs, and performs the following steps for each pair.
 
-###Step 1. Linguistic annotation.###
+### Step 1. Linguistic annotation.
  First, we perform linguistic analysis of the input texts using the [[UIMA pipeline|UIMA-Annotators-Available]]. This subsystem runs a pipeline of UIMA Analysis Engines (AEs), which wrap linguistic annotators, e.g. Sentence Splitters, Tokenizers, Syntactic parsers, thus converting input text pairs  **(Text<sub>i</sub>,Text<sub>ij</sub>)** into UIMA Common Analysis Structures or CASes,  **(CAS<sub>i</sub>,CAS<sub>ij</sub>)**. CASes contain the original texts and all the linguistic annotations produced by the AEs. AEs produce linguistic annotations defined by a UIMA Type System. In addition, there is an option to persist the produced CASes, and not to rerun the annotators when re-processing a specific document. 
 
 
 
 
-###Step 2. Generation of structural representations and feature vectors.###
+### Step 2. Generation of structural representations and feature vectors.
 The [[Experiment|Experiment-module]] module is the core architectural component of the system which generates the relational structures from **(CAS_<sub>i</sub>,CAS<sub>ij</sub>)**, **RelStruct<sub>i</sub>** and **RelStruct<sub>ij</sub>** and the feature vector representation for the input text pair, **FV<sub>i,ij</sub>**. 
 Here, the **Projector** module generates **(RelStruct<sub>i</sub>, RelStruct<sub>ij</sub>)** and the [[VectorFeatureExtractor|VectorFeatureExtractor]] module generates  **FV<sub>i,ij</sub>**.
 
@@ -37,12 +37,12 @@ See [[VectorFeatureExtractor|VectorFeatureExtractor]] for the list of feature ex
 
 
 
-###Step 3. Generation of the output files.###
+### Step 3. Generation of the output files.
  Once, all the pairs generated from the **< Text<sub>i</sub>, (Text<sub>i1</sub>,...,Text<sub>in</sub>) >** tuple have been processed, the **OutputWriter** module writes them into training/test files. 
 Output strategies with examples are described in [[System|System-module]]
 
 
-##References##
+## References
 The proposed system was used as a component in a number of research works, including:
 
 * K. Tymoshenko, D. Bonadiman, and A. Moschitti. 2016a. [Convolutional Neural Networks vs. Convolution Kernels:
