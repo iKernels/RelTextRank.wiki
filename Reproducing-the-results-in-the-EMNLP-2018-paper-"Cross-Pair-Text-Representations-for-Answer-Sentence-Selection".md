@@ -14,7 +14,7 @@ python scripts/converters/wikiqa_convert.py ${wikiqa_location}/WikiQA-test.tsv d
 python scripts/converters/wikiqa_convert.py ${wikiqa_location}/WikiQA-dev.tsv data/wikiQA/WikiQA-dev.questions.txt  data/wikiQA/WikiQA-dev.tsv.resultset
 ```
 ## TREC13
-Download the original version of the corpus from https://code.google.com/archive/p/jacana/, namely: [http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2](http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2) and unpack it to some folder BASEFOLDER.
+Download the original version of the corpus from https://code.google.com/archive/p/jacana/, namely: [http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2](http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2), and unpack it to some folder BASEFOLDER.
 
 The data you need are in the ```jacana/tree-edit-data/answerSelectionExperiments/answer``` folder.
 
@@ -23,9 +23,9 @@ Run the conversion script to convert the input data to the format required by th
 python scripts/converters/trec13_convert.py <path to the basefolder>/jacana/tree-edit-data/answerSelectionExperiments/answer data/trec13
 ```
 ## Semeval 2016
-At the moment, we do not provide the converter for the Semeval dataset, but you can downloaded the Semeval data from the [official web-site](http://alt.qcri.org/semeval2016/task3/). Please, use the English data for TaskA.
+At the moment, we do not provide the converter for the Semeval dataset, but you can download the Semeval data from the [official web-site](http://alt.qcri.org/semeval2016/task3/). Please, use the English data for TaskA.
 
-In order, to run all the commands below without modifying the predefined configuration files, please convert write the train/test/dev questions and comments into:
+In order to run all the commands below without modifying the predefined configuration files, please write the train/test/dev questions and comments into:
 * Questions: data/semeval2016/```MODE```-questions.txt
 * Comments: data/semeval2016/```MODE```-candidates.txt
 
