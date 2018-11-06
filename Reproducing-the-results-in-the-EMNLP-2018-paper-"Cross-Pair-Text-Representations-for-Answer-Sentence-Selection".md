@@ -14,13 +14,28 @@ python scripts/converters/wikiqa_convert.py ${wikiqa_location}/WikiQA-test.tsv d
 python scripts/converters/wikiqa_convert.py ${wikiqa_location}/WikiQA-dev.tsv data/wikiQA/WikiQA-dev.questions.txt  data/wikiQA/WikiQA-dev.tsv.resultset
 ```
 ## TREC13
-Download the original version of the corpus from https://code.google.com/archive/p/jacana/, namely: [http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2](http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2), and unpack it to some folder BASEFOLDER.
+Download the original version of the corpus from https://code.google.com/archive/p/jacana/, namely: [http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2](http://www.cs.jhu.edu/~xuchen/packages/jacana.20141029.tar.bz2).
 
-The data you need are in the ```jacana/tree-edit-data/answerSelectionExperiments/answer``` folder.
+Run:
+```bash
+export RELTEXTRANK_HOME=<root folder of your RelTextRank distribution>
+export BASEFOLDER=<folder which contains the jacana.20141029.tar.bz2 archive>
+
+cd $BASEFOLDER
+
+tar -xvf jacana.20141029.tar.bz2 jacana/tree-edit-data/answerSelectionExperiments/answer/train2393.cleanup.xml.gz jacana/tree-edit-data/answerSelectionExperiments/answer/dev-less-than-40.manual-edit.xml jacana/tree-edit-data/answerSelectionExperiments/answer/test-less-than-40.manual-edit.xml
+
+gunzip jacana/tree-edit-data/answerSelectionExperiments/answer/train2393.cleanup.xml.gz
+
+cd $RELTEXTRANK_HOME
+```
+
+The data you need are in the ```${BASEFOLDER}/jacana/tree-edit-data/answerSelectionExperiments/answer``` folder.
 
 Run the conversion script to convert the input data to the format required by the RelationalTextRanking tool.
 ```
-python scripts/converters/trec13_convert.py <path to the basefolder>/jacana/tree-edit-data/answerSelectionExperiments/answer data/trec13
+mkdir data/trec13
+python scripts/converters/trec13_convert.py ${BASEFOLDER}/jacana/tree-edit-data/answerSelectionExperiments/answer data/trec13
 ```
 ## Semeval 2016
 At the moment, we do not provide the converter for the Semeval dataset, but you can download the Semeval data from the [official web-site](http://alt.qcri.org/semeval2016/task3/). Please, use the English data for TaskA.
