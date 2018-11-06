@@ -59,9 +59,9 @@ The format should be as follows:
 # Download the pre-trained embeddings and update the configuration file
 
 We extract embedding based features from three pre-trained embedding models, namely:
-* Word2Vec pre-trained on Google News: [https://drive.google.com/file/d/0B7XkCwpI5KDYNlNUTTlSS21pQmM/edit?usp=sharing]()
-* Word2Vec pre-trained on the combination of the Aquaint corpus and Wikipedia: [https://drive.google.com/open?id=0B-yipfgecoSBb1dTcW5MdVhGNkE]()
-* GloVe pre-trained on the Common Crawl data: [http://nlp.stanford.edu/data/glove.42B.300d.zip]()
+* Word2Vec pre-trained on Google News: [https://drive.google.com/file/d/0B7XkCwpI5KDYNlNUTTlSS21pQmM/edit?usp=sharing](https://drive.google.com/file/d/0B7XkCwpI5KDYNlNUTTlSS21pQmM/edit?usp=sharing)
+* Word2Vec pre-trained on the combination of the Aquaint corpus and Wikipedia: [https://drive.google.com/open?id=0B-yipfgecoSBb1dTcW5MdVhGNkE](https://drive.google.com/open?id=0B-yipfgecoSBb1dTcW5MdVhGNkE)
+* GloVe pre-trained on the Common Crawl data: [http://nlp.stanford.edu/data/glove.42B.300d.zip](http://nlp.stanford.edu/data/glove.42B.300d.zip)
   * Convert them to the w2v format:
     ```bash python -m gensim.scripts.glove2word2vec --input glove.42B.300d.txt --output glove.42B.300d.txt.w2v```
 
