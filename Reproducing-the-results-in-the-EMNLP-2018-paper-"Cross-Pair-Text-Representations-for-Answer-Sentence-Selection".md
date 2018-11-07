@@ -91,3 +91,11 @@ The run the following command tor reproduce the experimental results in the Tabl
 ```bash 
 python scripts/emnlp2018/run_experiments.py -s  scripts/emnlp2018/corpus_configs/${CORPUS_NAME}.json -c ${CORPUS_NAME} -m scripts/emnlp2018/corpus_configs/${CORPUS_NAME}_matrices.json  -k  scripts/emnlp2018/experiment_configs/emnlp2018_table4_kernels.json -o data/results/emnlp2018/${CORPUS_NAME}
 ```
+
+The script will output the results after it is done. Additionally, you may find the predictions made by the systems in the ```data/results/emnlp2018/${CORPUS_NAME}``` folder. They are aligned line-by-line with the reference files in the RelTextRank format (```data/wikiQA/*.resultset``` for wikiQA, ```data/trec13/*.resultset``` for trec13 ```data/semeval2016/*-candidates.txt``` for Semeval).
+
+You can use either our evaluation scripts on each of them, e.g.:
+```bash
+python scripts/eval/ev.py --ignore_noanswer --ignore_allanswer data/wikiQA/WikiQA-test.tsv.resultset data/results/emnlp2018/wikiqa/PTK-test.txt 
+```
+or convert them to use your scorer of choice.
