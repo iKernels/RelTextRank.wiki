@@ -59,15 +59,21 @@ The format should be as follows:
 # Download the pre-trained embeddings and update the configuration file
 
 We extract embedding based features from three pre-trained embedding models, namely:
+
+(*Note: you need to unpack all the data from their archives after downloading*) 
 * Word2Vec pre-trained on Google News: [https://drive.google.com/file/d/0B7XkCwpI5KDYNlNUTTlSS21pQmM/edit?usp=sharing](https://drive.google.com/file/d/0B7XkCwpI5KDYNlNUTTlSS21pQmM/edit?usp=sharing)
 * Word2Vec pre-trained on the combination of the Aquaint corpus and Wikipedia: [https://drive.google.com/open?id=0B-yipfgecoSBb1dTcW5MdVhGNkE](https://drive.google.com/open?id=0B-yipfgecoSBb1dTcW5MdVhGNkE)
 * GloVe pre-trained on the Common Crawl data: [http://nlp.stanford.edu/data/glove.42B.300d.zip](http://nlp.stanford.edu/data/glove.42B.300d.zip)
   * Convert them to the w2v format:
-    ```bash python -m gensim.scripts.glove2word2vec --input glove.42B.300d.txt --output glove.42B.300d.txt.w2v```
+    ```python -m gensim.scripts.glove2word2vec --input glove.42B.300d.txt --output glove.42B.300d.txt.w2v```
 
 In order to run the EMNLP 2018 experimental scripts, you need to edit the paths to these models in the ```scripts/configs/embeddings.json``` configuration file.
 
 # Run EMNLP-specific preprocessing
+Execute the following command:
+```bash
+export PYTHONPATH=${PYTHONPATH}:scripts/eval
+```
 
 Provided that you placed all the corpora into the folders foreseen by the automatic preprocessing script and updated the embeddings configurations file, you only need to run the following commands:
 
